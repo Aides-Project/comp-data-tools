@@ -1,0 +1,649 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:table.title",
+  "accessibility": "@l10n:table.access",
+  "emptyState": "@l10n:table.empty",
+  "errorState": "@l10n:table.error",
+  "state": {
+    "name": "Copy.json",
+    "handle": "",
+    "text": "",
+    "format": "auto",
+    "delimiter": "auto",
+    "filterField": "",
+    "filterOp": "eq",
+    "filterValue": "",
+    "sortField": "",
+    "direction": "asc",
+    "compare": "text",
+    "renameFrom": "",
+    "renameTo": "",
+    "columns": "",
+    "query": false,
+    "recover": false,
+    "receipt": "",
+    "fileSource": false,
+    "textSource": false
+  },
+  "dataSources": [
+    {
+      "id": "files",
+      "operation": "files",
+      "name": "@l10n:source.files",
+      "input": {
+        "limit": 200
+      }
+    },
+    {
+      "id": "sample",
+      "name": "@l10n:source.sample",
+      "operation": "sample",
+      "input": {
+        "handle": "$state.handle",
+        "params": {
+          "itemsKey": "rows"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "inspect",
+      "name": "@l10n:action.inspect",
+      "operation": "inspect",
+      "input": {
+        "handle": "$state.handle",
+        "params": {
+          "format": "$state.format",
+          "delimiter": "$state.delimiter",
+          "filterField": "$state.filterField",
+          "filterOp": "$state.filterOp",
+          "filterValue": "$state.filterValue",
+          "sortField": "$state.sortField",
+          "direction": "$state.direction",
+          "compare": "$state.compare",
+          "renameFrom": "$state.renameFrom",
+          "renameTo": "$state.renameTo",
+          "columns": "$state.columns"
+        }
+      }
+    },
+    {
+      "id": "paste",
+      "name": "@l10n:action.paste",
+      "operation": "paste",
+      "input": {
+        "params": {
+          "text": "$state.text",
+          "format": "$state.format",
+          "delimiter": "$state.delimiter",
+          "filterField": "$state.filterField",
+          "filterOp": "$state.filterOp",
+          "filterValue": "$state.filterValue",
+          "sortField": "$state.sortField",
+          "direction": "$state.direction",
+          "compare": "$state.compare",
+          "renameFrom": "$state.renameFrom",
+          "renameTo": "$state.renameTo",
+          "columns": "$state.columns"
+        }
+      }
+    },
+    {
+      "id": "convert",
+      "name": "@l10n:action.convert",
+      "operation": "convert",
+      "input": {
+        "handle": "$state.handle",
+        "params": {
+          "format": "$state.format",
+          "delimiter": "$state.delimiter",
+          "filterField": "$state.filterField",
+          "filterOp": "$state.filterOp",
+          "filterValue": "$state.filterValue",
+          "sortField": "$state.sortField",
+          "direction": "$state.direction",
+          "compare": "$state.compare",
+          "renameFrom": "$state.renameFrom",
+          "renameTo": "$state.renameTo",
+          "columns": "$state.columns"
+        },
+        "name": "$state.name"
+      }
+    },
+    {
+      "id": "convert-text",
+      "name": "@l10n:action.convert-text",
+      "operation": "convert-text",
+      "input": {
+        "params": {
+          "text": "$state.text",
+          "format": "$state.format",
+          "delimiter": "$state.delimiter",
+          "filterField": "$state.filterField",
+          "filterOp": "$state.filterOp",
+          "filterValue": "$state.filterValue",
+          "sortField": "$state.sortField",
+          "direction": "$state.direction",
+          "compare": "$state.compare",
+          "renameFrom": "$state.renameFrom",
+          "renameTo": "$state.renameTo",
+          "columns": "$state.columns"
+        },
+        "name": "$state.name"
+      }
+    },
+    {
+      "id": "save",
+      "name": "@l10n:action.save",
+      "operation": "save",
+      "input": {
+        "directory": "$data.files.directory",
+        "handle": "$result.file",
+        "name": "$state.name"
+      }
+    },
+    {
+      "id": "receipt",
+      "name": "@l10n:action.receipt",
+      "operation": "receipt",
+      "input": {
+        "receipt": "$state.receipt"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "group",
+      "title": "@l10n:group.source",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:binding.target"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.source"
+        },
+        {
+          "type": "toggle",
+          "id": "fileSource",
+          "title": "@l10n:field.fileSource"
+        },
+        {
+          "type": "stack",
+          "visibleWhen": "fileSource",
+          "children": [
+            {
+              "type": "picker",
+              "id": "handle",
+              "title": "@l10n:field.handle",
+              "source": "files",
+              "fields": [
+                "handle",
+                "name"
+              ],
+              "required": true
+            },
+            {
+              "type": "sheet",
+              "title": "@l10n:sheet.sample",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "@l10n:note.sample"
+                },
+                {
+                  "type": "table",
+                  "source": "sample",
+                  "fields": [
+                    "row",
+                    "field",
+                    "type",
+                    "value"
+                  ],
+                  "columns": {
+                    "row": {
+                      "label": "@l10n:cell.row"
+                    },
+                    "field": {
+                      "label": "@l10n:cell.field"
+                    },
+                    "type": {
+                      "label": "@l10n:cell.type"
+                    },
+                    "value": {
+                      "label": "@l10n:cell.value"
+                    }
+                  },
+                  "title": "@l10n:table.cells"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "textSource",
+          "title": "@l10n:field.textSource"
+        },
+        {
+          "type": "multiline",
+          "id": "text",
+          "title": "@l10n:field.text",
+          "required": true,
+          "visibleWhen": "textSource"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "picker",
+              "id": "format",
+              "title": "@l10n:field.format",
+              "options": [
+                "auto",
+                "csv",
+                "json",
+                "xml",
+                "yaml"
+              ],
+              "optionLabels": [
+                "@l10n:choice.auto",
+                "@l10n:choice.csv",
+                "@l10n:choice.json",
+                "@l10n:choice.xml",
+                "@l10n:choice.yaml"
+              ]
+            },
+            {
+              "type": "picker",
+              "id": "delimiter",
+              "title": "@l10n:field.delimiter",
+              "options": [
+                "auto",
+                "comma",
+                "semicolon",
+                "tab",
+                "pipe"
+              ],
+              "optionLabels": [
+                "@l10n:choice.auto",
+                "@l10n:choice.comma",
+                "@l10n:choice.semicolon",
+                "@l10n:choice.tab",
+                "@l10n:choice.pipe"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "query",
+      "title": "@l10n:field.query"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:group.query",
+      "children": [
+        {
+          "type": "picker",
+          "id": "compare",
+          "title": "@l10n:field.compare",
+          "options": [
+            "text",
+            "numeric"
+          ],
+          "optionLabels": [
+            "@l10n:choice.text",
+            "@l10n:choice.numeric"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "filterField",
+          "title": "@l10n:field.filterField"
+        },
+        {
+          "type": "picker",
+          "id": "filterOp",
+          "title": "@l10n:field.filterOp",
+          "options": [
+            "eq",
+            "ne",
+            "contains",
+            "gt",
+            "ge",
+            "lt",
+            "le",
+            "empty"
+          ],
+          "optionLabels": [
+            "@l10n:choice.eq",
+            "@l10n:choice.ne",
+            "@l10n:choice.contains",
+            "@l10n:choice.gt",
+            "@l10n:choice.ge",
+            "@l10n:choice.lt",
+            "@l10n:choice.le",
+            "@l10n:choice.empty"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "filterValue",
+          "title": "@l10n:field.filterValue"
+        },
+        {
+          "type": "input",
+          "id": "sortField",
+          "title": "@l10n:field.sortField"
+        },
+        {
+          "type": "picker",
+          "id": "direction",
+          "title": "@l10n:field.direction",
+          "options": [
+            "asc",
+            "desc"
+          ],
+          "optionLabels": [
+            "@l10n:choice.asc",
+            "@l10n:choice.desc"
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "input",
+              "id": "renameFrom",
+              "title": "@l10n:field.renameFrom"
+            },
+            {
+              "type": "input",
+              "id": "renameTo",
+              "title": "@l10n:field.renameTo"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "id": "columns",
+          "title": "@l10n:field.columns"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.query"
+        }
+      ],
+      "visibleWhen": "query"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:action.inspect",
+          "action": "inspect",
+          "visibleWhen": "fileSource"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.paste",
+          "action": "paste",
+          "visibleWhen": "textSource"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "inspect",
+      "title": "@l10n:result.read",
+      "fields": [
+        "summary",
+        "delimiter",
+        "warning",
+        "statistics",
+        "preview"
+      ],
+      "columns": {
+        "summary": {
+          "label": "@l10n:column.summary"
+        },
+        "delimiter": {
+          "label": "@l10n:column.delimiter"
+        },
+        "warning": {
+          "label": "@l10n:column.warning"
+        },
+        "statistics": {
+          "label": "@l10n:column.statistics",
+          "format": "lines"
+        },
+        "preview": {
+          "label": "@l10n:column.preview",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "paste",
+      "title": "@l10n:result.read",
+      "fields": [
+        "summary",
+        "delimiter",
+        "warning",
+        "statistics",
+        "preview"
+      ],
+      "columns": {
+        "summary": {
+          "label": "@l10n:column.summary"
+        },
+        "delimiter": {
+          "label": "@l10n:column.delimiter"
+        },
+        "warning": {
+          "label": "@l10n:column.warning"
+        },
+        "statistics": {
+          "label": "@l10n:column.statistics",
+          "format": "lines"
+        },
+        "preview": {
+          "label": "@l10n:column.preview",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "group",
+      "title": "@l10n:group.export",
+      "children": [
+        {
+          "type": "input",
+          "id": "name",
+          "title": "@l10n:field.name",
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.loss"
+        },
+        {
+          "type": "sheet",
+          "title": "@l10n:sheet.guide",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:note.guide"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:note.flags"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:action.convert",
+              "action": "convert",
+              "visibleWhen": "fileSource"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:action.convert-text",
+              "action": "convert-text",
+              "visibleWhen": "textSource"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "convert",
+          "title": "@l10n:result.stage",
+          "fields": [
+            "summary",
+            "destination",
+            "warning",
+            "statistics",
+            "preview"
+          ],
+          "columns": {
+            "summary": {
+              "label": "@l10n:column.summary"
+            },
+            "destination": {
+              "label": "@l10n:column.destination"
+            },
+            "warning": {
+              "label": "@l10n:column.warning"
+            },
+            "statistics": {
+              "label": "@l10n:column.statistics",
+              "format": "lines"
+            },
+            "preview": {
+              "label": "@l10n:column.preview",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "convert-text",
+          "title": "@l10n:result.stage",
+          "fields": [
+            "summary",
+            "destination",
+            "warning",
+            "statistics",
+            "preview"
+          ],
+          "columns": {
+            "summary": {
+              "label": "@l10n:column.summary"
+            },
+            "destination": {
+              "label": "@l10n:column.destination"
+            },
+            "warning": {
+              "label": "@l10n:column.warning"
+            },
+            "statistics": {
+              "label": "@l10n:column.statistics",
+              "format": "lines"
+            },
+            "preview": {
+              "label": "@l10n:column.preview",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.review"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.save",
+          "action": "save"
+        },
+        {
+          "type": "result",
+          "action": "save",
+          "itemsKey": "items",
+          "title": "@l10n:result.save",
+          "fields": [
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "recover",
+      "title": "@l10n:field.recover"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:group.recover",
+      "children": [
+        {
+          "type": "input",
+          "id": "receipt",
+          "title": "@l10n:field.receipt",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.receipt",
+          "action": "receipt"
+        },
+        {
+          "type": "result",
+          "action": "receipt",
+          "itemsKey": "items",
+          "title": "@l10n:result.save",
+          "fields": [
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        }
+      ],
+      "visibleWhen": "recover"
+    }
+  ]
+}

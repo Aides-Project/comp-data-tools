@@ -354,6 +354,21 @@
               "fields"
             ],
             "additionalProperties": false
+          },
+          "summary": {
+            "type": "string"
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "warning": {
+            "type": "string"
+          },
+          "statistics": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "string"
           }
         },
         "required": [
@@ -631,6 +646,21 @@
               "fields"
             ],
             "additionalProperties": false
+          },
+          "summary": {
+            "type": "string"
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "warning": {
+            "type": "string"
+          },
+          "statistics": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "string"
           }
         },
         "required": [
@@ -955,6 +985,21 @@
               "digest"
             ],
             "additionalProperties": false
+          },
+          "summary": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "warning": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "string"
+          },
+          "statistics": {
+            "type": "string"
           }
         },
         "required": [
@@ -1281,6 +1326,21 @@
               "digest"
             ],
             "additionalProperties": false
+          },
+          "summary": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "warning": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "string"
+          },
+          "statistics": {
+            "type": "string"
           }
         },
         "required": [
@@ -1304,6 +1364,486 @@
         "version": 1,
         "capability": "format",
         "action": "transform",
+        "profile": {
+          "id": "data"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "name": "Save a reviewed data copy",
+      "aliases": [
+        "确认另存数据副本"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "handle": {
+            "type": "object",
+            "properties": {
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "handle",
+              "name",
+              "size",
+              "mediaType",
+              "kind",
+              "digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "directory",
+          "name",
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "pending",
+                    "unknown"
+                  ]
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "create"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "resources": [
+        "source"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "create"
+      }
+    },
+    {
+      "id": "receipt",
+      "name": "Check a file operation receipt",
+      "aliases": [
+        "核对写入回执"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "receipt"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "pending",
+                    "unknown"
+                  ]
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "resources": [
+        "source"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "read",
+        "profile": {
+          "id": "receipt"
+        }
+      }
+    },
+    {
+      "id": "sample",
+      "name": "Preview detected source cells",
+      "aliases": [
+        "原始单元格"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "itemsKey": {
+                "type": "string",
+                "enum": [
+                  "rows"
+                ]
+              }
+            },
+            "required": [
+              "itemsKey"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "handle",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "valid": {
+                "type": "boolean"
+              },
+              "format": {
+                "type": "string"
+              },
+              "destination": {
+                "type": "string"
+              },
+              "encoding": {
+                "type": "string"
+              },
+              "delimiter": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sourceCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "summary": {
+                "type": "string"
+              },
+              "warning": {
+                "type": "string"
+              },
+              "preview": {
+                "type": "string"
+              },
+              "statistics": {
+                "type": "string"
+              },
+              "error": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "row": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "field": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "row",
+                    "field",
+                    "type",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 500
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "empty": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "distinct": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "string"
+                    },
+                    "max": {
+                      "type": "string"
+                    },
+                    "sum": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "count",
+                    "empty",
+                    "distinct",
+                    "min",
+                    "max",
+                    "sum"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 64
+              }
+            },
+            "required": [
+              "valid",
+              "format",
+              "destination",
+              "encoding",
+              "delimiter",
+              "count",
+              "sourceCount",
+              "summary",
+              "warning",
+              "preview",
+              "statistics",
+              "error",
+              "line",
+              "column",
+              "rows",
+              "fields"
+            ],
+            "additionalProperties": false
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "field": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "row",
+                "field",
+                "type",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "summary": {
+            "type": "string"
+          },
+          "warning": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result",
+          "items",
+          "summary",
+          "warning"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "resources": [
+        "source"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "format",
+        "action": "inspect",
         "profile": {
           "id": "data"
         }

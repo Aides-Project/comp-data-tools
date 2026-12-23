@@ -38,5 +38,15 @@
         "数据格式转换"
       ]
     }
+  ],
+  "views": [
+    {
+      "id": "table",
+      "name": "Data Tools",
+      "entry": "views/table.json",
+      "requires": [
+        "connector:data"
+      ]
+    }
   ]
 }

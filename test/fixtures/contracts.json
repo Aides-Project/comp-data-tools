@@ -381,5 +381,213 @@
       "name": "Copy.json"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.json",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "name": "Copy.json",
+        "kind": "staged",
+        "size": 14,
+        "mediaType": "application/json"
+      }
+    },
+    "output": {
+      "receipt": "5e4e3423-9c88-4e14-9e41-3cfc4c401afe",
+      "items": [
+        {
+          "index": 0,
+          "name": "Copy.json",
+          "status": "ok",
+          "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "data",
+    "operation": "receipt",
+    "caller": "agent",
+    "input": {
+      "receipt": "5e4e3423-9c88-4e14-9e41-3cfc4c401afe"
+    },
+    "output": {
+      "receipt": "5e4e3423-9c88-4e14-9e41-3cfc4c401afe",
+      "items": [
+        {
+          "index": 0,
+          "name": "Copy.json",
+          "status": "ok",
+          "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "data",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.json",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.json",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "name": "Copy.json",
+        "kind": "external",
+        "size": 14,
+        "mediaType": "application/json"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.json",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "name": "Copy.json",
+        "kind": "staged",
+        "size": 14,
+        "mediaType": "application/json"
+      },
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "save",
+    "caller": "widget",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.json",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "name": "Copy.json",
+        "kind": "staged",
+        "size": 14,
+        "mediaType": "application/json"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "receipt",
+    "caller": "view",
+    "input": {
+      "receipt": "bad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "sample",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "itemsKey": "rows"
+      }
+    },
+    "expect": "accept",
+    "output": {
+      "result": {
+        "valid": true,
+        "format": "json",
+        "encoding": "UTF-8",
+        "delimiter": "",
+        "destination": "",
+        "count": 1,
+        "sourceCount": 1,
+        "summary": "JSON · UTF-8 · 1 → 1 × 1",
+        "warning": "",
+        "preview": "k\nv",
+        "statistics": "k · string",
+        "error": "",
+        "line": 0,
+        "column": 0,
+        "rows": [
+          {
+            "row": 1,
+            "field": "k",
+            "type": "string",
+            "value": "v"
+          }
+        ],
+        "fields": [
+          {
+            "name": "k",
+            "type": "string",
+            "count": 1,
+            "empty": 0,
+            "distinct": 1,
+            "min": "",
+            "max": "",
+            "sum": ""
+          }
+        ]
+      },
+      "items": [
+        {
+          "row": 1,
+          "field": "k",
+          "type": "string",
+          "value": "v"
+        }
+      ],
+      "summary": "JSON · UTF-8 · 1 → 1 × 1",
+      "warning": ""
+    }
+  },
+  {
+    "connector": "data",
+    "operation": "sample",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "itemsKey": "rows"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "sample",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "itemsKey": "fields"
+      }
+    },
+    "expect": "deny"
   }
 ]

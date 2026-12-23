@@ -1,0 +1,10 @@
+{
+  "files": {
+    "items": [
+      {"name": "Scores.csv", "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "kind": "external", "size": 120, "mediaType": "text/csv"}
+    ],
+    "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "more": false,
+    "offset": 0
+  }
+}
