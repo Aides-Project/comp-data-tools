@@ -1,12 +1,42 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "data-tools",
+  "name": "Data Tools",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
+  "description": "Inspect, filter and convert CSV, JSON, XML and YAML tables locally.",
   "license": "MIT",
+  "keywords": [
+    "CSV",
+    "JSON",
+    "XML",
+    "YAML",
+    "data conversion",
+    "数据转换",
+    "字段映射",
+    "统计"
+  ],
+  "connectors": [
+    {
+      "id": "data",
+      "name": "Selected data",
+      "entry": "connector/data.json"
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "convert",
+      "name": "Inspect and convert data",
+      "entry": "skills/convert/SKILL.md",
+      "requires": [
+        "connector:data"
+      ],
+      "aliases": [
+        "转换表格",
+        "分析数据",
+        "筛选排序",
+        "数据格式转换"
+      ]
+    }
   ]
 }

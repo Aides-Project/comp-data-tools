@@ -1,0 +1,198 @@
+[
+  {
+    "connector": "data",
+    "operation": "files",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "items": [],
+      "more": false,
+      "offset": 0,
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "data",
+    "operation": "files",
+    "caller": "view",
+    "input": {
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "files",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "paste",
+    "caller": "agent",
+    "input": {
+      "params": {
+        "text": "[{\"k\":\"v\"}]",
+        "format": "json"
+      }
+    },
+    "output": {
+      "result": {
+        "valid": true,
+        "format": "json",
+        "encoding": "UTF-8",
+        "delimiter": "",
+        "destination": "",
+        "count": 1,
+        "sourceCount": 1,
+        "summary": "JSON · UTF-8 · 1 → 1 × 1",
+        "warning": "",
+        "preview": "k\nv",
+        "statistics": "k · string",
+        "error": "",
+        "line": 0,
+        "column": 0,
+        "rows": [
+          {
+            "row": 1,
+            "field": "k",
+            "type": "string",
+            "value": "v"
+          }
+        ],
+        "fields": [
+          {
+            "name": "k",
+            "type": "string",
+            "count": 1,
+            "empty": 0,
+            "distinct": 1,
+            "min": "",
+            "max": "",
+            "sum": ""
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "data",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {}
+    },
+    "output": {
+      "result": {
+        "valid": true,
+        "format": "json",
+        "encoding": "UTF-8",
+        "delimiter": "",
+        "destination": "",
+        "count": 1,
+        "sourceCount": 1,
+        "summary": "JSON · UTF-8 · 1 → 1 × 1",
+        "warning": "",
+        "preview": "k\nv",
+        "statistics": "k · string",
+        "error": "",
+        "line": 0,
+        "column": 0,
+        "rows": [
+          {
+            "row": 1,
+            "field": "k",
+            "type": "string",
+            "value": "v"
+          }
+        ],
+        "fields": [
+          {
+            "name": "k",
+            "type": "string",
+            "count": 1,
+            "empty": 0,
+            "distinct": 1,
+            "min": "",
+            "max": "",
+            "sum": ""
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "data",
+    "operation": "paste",
+    "caller": "view",
+    "input": {
+      "params": {
+        "text": "[{\"k\":\"v\"}]",
+        "format": "html"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "paste",
+    "caller": "view",
+    "input": {
+      "params": {
+        "text": ""
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "paste",
+    "caller": "view",
+    "input": {
+      "params": {
+        "text": "[{\"k\":\"v\"}]",
+        "format": "json",
+        "execute": "yes"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "text": "[{\"k\":\"v\"}]",
+        "format": "json"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "path": "/tmp/sample.csv",
+      "params": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "inspect",
+    "caller": "automation",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {}
+    },
+    "expect": "deny"
+  }
+]
