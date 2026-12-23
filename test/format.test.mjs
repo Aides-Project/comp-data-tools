@@ -69,3 +69,66 @@ live('Reject malformed, unsafe and ambiguous input without affecting later reads
   assert(issue.column>0)
   assert.equal(run(samples.xml).result.valid,true)
 })
+
+live('Read back every format and preserve strings, offsets and decimal spelling',()=>{
+  const expected=['003','书\n籍','99999999999999999999.123456789012345678901234','','2026-05-01T13:00:00+08:00']
+  for(const target of ['json','yaml','xml','csv']) {
+    const {result,output}=run(samples.csv,{},target)
+    assert.equal(result.encoding,'UTF-8 BOM')
+    assert.match(result.warning,/bomRemoved/)
+    assert.equal(result.preview,output.toString())
+    const table=run(output,{format:target}).result
+    assert.equal(table.valid,true)
+    assert.deepEqual(table.rows.map(cell=>cell.value),expected)
+    assert(table.rows.every(cell=>cell.type==='string'))
+    if(target==='json')assert.deepEqual(Object.values(JSON.parse(output)[0]),expected)
+  }
+  for(const target of ['json','yaml','xml']) {
+    const {output}=run(samples.json,{},target)
+    const rows=run(output,{format:target}).result.rows
+    assert.equal(rows[1].value,'9007199254740993')
+    assert.equal(rows[2].type,'null')
+  }
+})
+
+live('Filter and stably sort before renaming, projecting and computing exact statistics',()=>{
+  const input='id,x,y\n01,2.01,a\n02,100000000000000000.001,b\n03,-1,c\n04,2.01,d'
+  const query={compare:'numeric',filterField:'x',filterOp:'gt',filterValue:'0',sortField:'x',
+    direction:'desc',renameFrom:'x',renameTo:'cost',columns:'cost,id'}
+  const {result,output}=run(input,query,'json')
+  assert.equal(result.sourceCount,4)
+  assert.equal(result.count,3)
+  assert.equal(result.fields[0].sum,'100000000000000004.021')
+  assert.equal(result.fields[0].distinct,2)
+  assert.match(result.warning,/filtered/)
+  assert.match(result.warning,/omittedColumns/)
+  assert.deepEqual(JSON.parse(output).map(r=>r.id),['02','01','04'])
+  assert.deepEqual(Object.keys(JSON.parse(output)[0]),['cost','id'])
+  for(const params of [{...query,columns:'x'}, {...query,renameTo:'id'}, {...query,sortField:'y'}]){
+    assert.equal(run(input,params).result.valid,false)
+    assert.equal(run(input,params,'json').error,'invalid')
+  }
+})
+
+live('CSV protects headers and cell prefixes, refuses null and empty exports',()=>{
+  const values=['=2+2','+123','-45','@example','  =test','＠sum','\tstart','\nstart',-42]
+  const source=JSON.stringify(values.map(v=>({'+key':v})))
+  const {result,output}=run(source,{},'csv')
+  assert.match(result.warning,/apostrophePrefix/)
+  assert.match(result.warning,/typesToText/)
+  const table=run(output,{format:'csv'}).result
+  assert.equal(table.fields[0].name,"'+key")
+  assert.deepEqual(table.rows.map(cell=>cell.value),values.map(v=>"'"+v))
+  assert.equal(run(samples.json,{},'csv').error,'invalid')
+  assert.equal(run(samples.json,{filterField:'id',filterValue:'none'},'json').error,'invalid')
+})
+
+live('Bounded input, cells, rows and preview',()=>{
+  for(const source of [Buffer.alloc((4<<20)+1),'a,b\n'+('x'.repeat(65537))+',y','a,b\n'+'1,2\n'.repeat(10001)]){
+    assert.equal(run(source,{format:'csv'}).error,'limit')
+  }
+  const table=run('a,b\n'+'1,2\n'.repeat(101)).result
+  assert.equal(table.count,101)
+  assert.equal(table.rows.length,200)
+  assert.match(table.warning,/previewTruncated/)
+})

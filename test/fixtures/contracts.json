@@ -194,5 +194,192 @@
       "params": {}
     },
     "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "convert",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.json",
+      "params": {
+        "sortField": "k",
+        "direction": "asc",
+        "columns": "k"
+      }
+    },
+    "output": {
+      "result": {
+        "valid": true,
+        "format": "json",
+        "encoding": "UTF-8",
+        "delimiter": "",
+        "destination": "json",
+        "count": 1,
+        "sourceCount": 1,
+        "summary": "JSON · UTF-8 · 1 → 1 × 1",
+        "warning": "",
+        "preview": "[{\"k\":\"v\"}]",
+        "statistics": "k · string",
+        "error": "",
+        "line": 0,
+        "column": 0,
+        "rows": [
+          {
+            "row": 1,
+            "field": "k",
+            "type": "string",
+            "value": "v"
+          }
+        ],
+        "fields": [
+          {
+            "name": "k",
+            "type": "string",
+            "count": 1,
+            "empty": 0,
+            "distinct": 1,
+            "min": "",
+            "max": "",
+            "sum": ""
+          }
+        ]
+      },
+      "file": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "name": "Copy.json",
+        "kind": "staged",
+        "size": 14,
+        "mediaType": "application/json"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "data",
+    "operation": "convert-text",
+    "caller": "agent",
+    "input": {
+      "params": {
+        "text": "[{\"k\":\"v\"}]",
+        "format": "json"
+      },
+      "name": "Copy.json"
+    },
+    "output": {
+      "result": {
+        "valid": true,
+        "format": "json",
+        "encoding": "UTF-8",
+        "delimiter": "",
+        "destination": "json",
+        "count": 1,
+        "sourceCount": 1,
+        "summary": "JSON · UTF-8 · 1 → 1 × 1",
+        "warning": "",
+        "preview": "[{\"k\":\"v\"}]",
+        "statistics": "k · string",
+        "error": "",
+        "line": 0,
+        "column": 0,
+        "rows": [
+          {
+            "row": 1,
+            "field": "k",
+            "type": "string",
+            "value": "v"
+          }
+        ],
+        "fields": [
+          {
+            "name": "k",
+            "type": "string",
+            "count": 1,
+            "empty": 0,
+            "distinct": 1,
+            "min": "",
+            "max": "",
+            "sum": ""
+          }
+        ]
+      },
+      "file": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "name": "Copy.json",
+        "kind": "staged",
+        "size": 14,
+        "mediaType": "application/json"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "data",
+    "operation": "convert",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.json",
+      "params": {
+        "compare": "approximate"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "convert",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.json",
+      "params": {
+        "filterOp": "expression"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "convert",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.json",
+      "params": {
+        "sortField": [
+          "k"
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "convert-text",
+    "caller": "view",
+    "input": {
+      "params": {
+        "text": "{}"
+      },
+      "name": "Copy.json",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "data",
+    "operation": "convert-text",
+    "caller": "script",
+    "input": {
+      "params": {
+        "text": "[{\"k\":\"v\"}]",
+        "format": "json"
+      },
+      "name": "Copy.json"
+    },
+    "expect": "deny"
   }
 ]

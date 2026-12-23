@@ -141,6 +141,57 @@
                   "tab",
                   "pipe"
                 ]
+              },
+              "filterField": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "filterOp": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "ne",
+                  "contains",
+                  "gt",
+                  "ge",
+                  "lt",
+                  "le",
+                  "empty"
+                ]
+              },
+              "filterValue": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "sortField": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "compare": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "numeric"
+                ]
+              },
+              "renameFrom": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "renameTo": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "columns": {
+                "type": "string",
+                "maxLength": 4096
               }
             },
             "required": [],
@@ -366,6 +417,57 @@
                   "tab",
                   "pipe"
                 ]
+              },
+              "filterField": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "filterOp": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "ne",
+                  "contains",
+                  "gt",
+                  "ge",
+                  "lt",
+                  "le",
+                  "empty"
+                ]
+              },
+              "filterValue": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "sortField": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "compare": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "numeric"
+                ]
+              },
+              "renameFrom": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "renameTo": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "columns": {
+                "type": "string",
+                "maxLength": 4096
               }
             },
             "required": [
@@ -551,6 +653,657 @@
         "version": 1,
         "capability": "format",
         "action": "inspect",
+        "profile": {
+          "id": "data"
+        }
+      }
+    },
+    {
+      "id": "convert",
+      "name": "Stage a converted file",
+      "aliases": [
+        "预览文件转换"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "csv",
+                  "json",
+                  "xml",
+                  "yaml"
+                ]
+              },
+              "delimiter": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "comma",
+                  "semicolon",
+                  "tab",
+                  "pipe"
+                ]
+              },
+              "filterField": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "filterOp": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "ne",
+                  "contains",
+                  "gt",
+                  "ge",
+                  "lt",
+                  "le",
+                  "empty"
+                ]
+              },
+              "filterValue": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "sortField": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "compare": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "numeric"
+                ]
+              },
+              "renameFrom": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "renameTo": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "columns": {
+                "type": "string",
+                "maxLength": 4096
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "handle",
+          "name",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "valid": {
+                "type": "boolean"
+              },
+              "format": {
+                "type": "string"
+              },
+              "destination": {
+                "type": "string"
+              },
+              "encoding": {
+                "type": "string"
+              },
+              "delimiter": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sourceCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "summary": {
+                "type": "string"
+              },
+              "warning": {
+                "type": "string"
+              },
+              "preview": {
+                "type": "string"
+              },
+              "statistics": {
+                "type": "string"
+              },
+              "error": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "row": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "field": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "row",
+                    "field",
+                    "type",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 500
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "empty": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "distinct": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "string"
+                    },
+                    "max": {
+                      "type": "string"
+                    },
+                    "sum": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "count",
+                    "empty",
+                    "distinct",
+                    "min",
+                    "max",
+                    "sum"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 64
+              }
+            },
+            "required": [
+              "valid",
+              "format",
+              "destination",
+              "encoding",
+              "delimiter",
+              "count",
+              "sourceCount",
+              "summary",
+              "warning",
+              "preview",
+              "statistics",
+              "error",
+              "line",
+              "column",
+              "rows",
+              "fields"
+            ],
+            "additionalProperties": false
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "handle",
+              "name",
+              "size",
+              "mediaType",
+              "kind",
+              "digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "resources": [
+        "source"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "format",
+        "action": "transform",
+        "profile": {
+          "id": "data"
+        }
+      }
+    },
+    {
+      "id": "convert-text",
+      "name": "Stage converted text",
+      "aliases": [
+        "预览粘贴内容转换"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 524288
+              },
+              "format": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "csv",
+                  "json",
+                  "xml",
+                  "yaml"
+                ]
+              },
+              "delimiter": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "comma",
+                  "semicolon",
+                  "tab",
+                  "pipe"
+                ]
+              },
+              "filterField": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "filterOp": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "ne",
+                  "contains",
+                  "gt",
+                  "ge",
+                  "lt",
+                  "le",
+                  "empty"
+                ]
+              },
+              "filterValue": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "sortField": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "compare": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "numeric"
+                ]
+              },
+              "renameFrom": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "renameTo": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "columns": {
+                "type": "string",
+                "maxLength": 4096
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "valid": {
+                "type": "boolean"
+              },
+              "format": {
+                "type": "string"
+              },
+              "destination": {
+                "type": "string"
+              },
+              "encoding": {
+                "type": "string"
+              },
+              "delimiter": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sourceCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "summary": {
+                "type": "string"
+              },
+              "warning": {
+                "type": "string"
+              },
+              "preview": {
+                "type": "string"
+              },
+              "statistics": {
+                "type": "string"
+              },
+              "error": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "row": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "field": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "row",
+                    "field",
+                    "type",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 500
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "empty": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "distinct": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "string"
+                    },
+                    "max": {
+                      "type": "string"
+                    },
+                    "sum": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "count",
+                    "empty",
+                    "distinct",
+                    "min",
+                    "max",
+                    "sum"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 64
+              }
+            },
+            "required": [
+              "valid",
+              "format",
+              "destination",
+              "encoding",
+              "delimiter",
+              "count",
+              "sourceCount",
+              "summary",
+              "warning",
+              "preview",
+              "statistics",
+              "error",
+              "line",
+              "column",
+              "rows",
+              "fields"
+            ],
+            "additionalProperties": false
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "handle",
+              "name",
+              "size",
+              "mediaType",
+              "kind",
+              "digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "resources": [
+        "source"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "format",
+        "action": "transform",
         "profile": {
           "id": "data"
         }
