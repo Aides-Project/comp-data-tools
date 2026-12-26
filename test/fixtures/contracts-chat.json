@@ -1,0 +1,129 @@
+[
+  {
+    "connector": "data",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "columns": "id,score"
+      }
+    },
+    "output": {
+      "result": {
+        "sourceCount": 1,
+        "fields": [
+          {
+            "type": "string",
+            "min": "1",
+            "sum": "1",
+            "distinct": 1,
+            "count": 1,
+            "name": "id",
+            "max": "1",
+            "empty": 0
+          },
+          {
+            "type": "string",
+            "min": "9",
+            "max": "9",
+            "empty": 0,
+            "name": "score",
+            "sum": "9",
+            "count": 1,
+            "distinct": 1
+          }
+        ],
+        "warning": "csvText,emptyString,omittedColumns",
+        "preview": "id\tscore\n01\t9",
+        "delimiter": "comma",
+        "valid": true,
+        "destination": "",
+        "statistics": "id · string · ∅ 0 · ≠ 1 · 1…1 · Σ 1\nscore · string · ∅ 0 · ≠ 1 · 9…9 · Σ 9",
+        "summary": "CSV · UTF-8 · 1 → 1 × 2",
+        "count": 1,
+        "encoding": "UTF-8",
+        "error": "",
+        "rows": [
+          {
+            "type": "string",
+            "field": "id",
+            "row": 1,
+            "value": "01"
+          },
+          {
+            "row": 1,
+            "type": "string",
+            "field": "score",
+            "value": "9"
+          }
+        ],
+        "format": "csv",
+        "column": 0,
+        "line": 0
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "data",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "columns": "id,score",
+        "filterField": "score",
+        "filterOp": "eq",
+        "filterValue": "0"
+      }
+    },
+    "output": {
+      "result": {
+        "preview": "id\tscore",
+        "count": 0,
+        "error": "",
+        "warning": "csvText,emptyString,filtered,omittedColumns",
+        "line": 0,
+        "fields": [
+          {
+            "max": "",
+            "sum": "",
+            "distinct": 0,
+            "empty": 0,
+            "name": "id",
+            "min": "",
+            "type": "mixed",
+            "count": 0
+          },
+          {
+            "max": "",
+            "sum": "",
+            "distinct": 0,
+            "empty": 0,
+            "name": "score",
+            "min": "",
+            "type": "mixed",
+            "count": 0
+          }
+        ],
+        "format": "csv",
+        "valid": true,
+        "rows": [],
+        "encoding": "UTF-8",
+        "column": 0,
+        "delimiter": "comma",
+        "statistics": "id · mixed · ∅ 0 · ≠ 0\nscore · mixed · ∅ 0 · ≠ 0",
+        "sourceCount": 1,
+        "summary": "CSV · UTF-8 · 1 → 0 × 2",
+        "destination": ""
+      }
+    },
+    "expect": "accept"
+  },
+  {"connector":"data","operation":"inspect","caller":"widget","input":{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","params":{"columns":"id,score"}},"expect":"deny"},
+  {"connector":"data","operation":"inspect","caller":"agent","input":{"params":{}},"expect":"deny"},
+  {"connector":"data","operation":"inspect","caller":"agent","input":{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","params":{"columns":"id","convert":true}},"expect":"deny"},
+  {"connector":"data","operation":"inspect","caller":"agent","input":{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","params":{"columns":"id,score"}},"expect":"deny","output":{"result":{"sourceCount":1,"fields":[{"type":"string","min":"1","sum":"1","distinct":1,"count":1,"name":"id","max":"1","empty":0},{"type":"string","min":"9","max":"9","empty":0,"name":"score","sum":"9","count":1,"distinct":1}],"warning":"csvText,emptyString,omittedColumns","preview":"id\tscore\n01\t9","delimiter":"comma","valid":true,"destination":"","statistics":"id · string · ∅ 0 · ≠ 1 · 1…1 · Σ 1\nscore · string · ∅ 0 · ≠ 1 · 9…9 · Σ 9","summary":"CSV · UTF-8 · 1 → 1 × 2","count":1,"encoding":"UTF-8","error":"","rows":[{"type":"string","field":"id","row":1,"value":"01"},{"row":1,"type":"string","field":"score","value":"9"}],"format":"csv","column":0,"line":0},"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
+  {"connector":"data","operation":"inspect","caller":"agent","input":{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","params":{"columns":"id,score"}},"expect":"deny","output":{"result":{"sourceCount":1,"fields":[{"type":"string","min":"1","sum":"1","distinct":1,"count":1,"name":"id","max":"1","empty":0},{"type":"string","min":"9","max":"9","empty":0,"name":"score","sum":"9","count":1,"distinct":1}],"warning":"csvText,emptyString,omittedColumns","preview":"id\tscore\n01\t9","delimiter":"comma","valid":true,"destination":"","statistics":"id · string · ∅ 0 · ≠ 1 · 1…1 · Σ 1\nscore · string · ∅ 0 · ≠ 1 · 9…9 · Σ 9","summary":"CSV · UTF-8 · 1 → 1 × 2","count":1,"encoding":"UTF-8","error":"","rows":[{"row":1,"field":"id","type":"string","value":"01","path":"private"}],"format":"csv","column":0,"line":0}}}
+]

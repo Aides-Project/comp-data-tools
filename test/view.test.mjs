@@ -73,3 +73,44 @@ test('Adding a partial third language leaves the fallback available',{skip:!proc
   assert.equal(response.locales.coverage.fr.translated,1)
   assert(response.locales.coverage.fr.missing.includes('action.save'))
 })
+
+test('The Chat table selects only read-only file inspection metadata and sampled cell leaves',()=>{
+  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.deepEqual(manifest.views[0].requires,['connector:data'])
+  assert.deepEqual(page.chat,[{
+    mode:'summary',connector:'data',operation:'inspect',layout:'table',
+    fields:['result.format','result.summary','result.warning',
+      'result.rows.row','result.rows.field','result.rows.type','result.rows.value']
+  }])
+  const inspect=op(page.chat[0].operation)
+  assert.deepEqual(inspect.effects,['read'])
+  assert.deepEqual(inspect.resources,['source'])
+  assert(inspect.availability.includes('agent'))
+  const labels=result('inspect').columns
+  for(const path of page.chat[0].fields){
+    const name=path.split('.').at(-1)
+    const key=labels[name]?.label.slice('@l10n:'.length)??'field.'+name
+    assert(en[key] && zh[key],key)
+  }
+  assert.match(en['column.warning'],/previewTruncated.*partial/)
+  assert.match(zh['column.warning'],/previewTruncated.*截断/)
+  assert.match(en['table.empty'],/No rows/)
+  assert.match(zh['table.empty'],/没有可显示的行/)
+})
+
+test('Chat validation rejects a View-only read, undeclared output, automatic save and old hosts',
+  {skip:!process.env.AIDES_COMPONENT_CLI},t=>{
+    const dir=mkdtempSync(join(tmpdir(),'data-tools-chat-'))
+    t.after(()=>rmSync(dir,{recursive:true,force:true}))
+    cpSync(new URL('../component/',import.meta.url),dir,{recursive:true})
+    const validate=()=>execFileSync(process.execPath,[process.env.AIDES_COMPONENT_CLI,'validate',dir,'--json'],{stdio:'pipe'})
+    validate()
+    for(const change of [{operation:'sample'},{fields:['result.rows.path']},{onOpen:'save'}]){
+      const chat=[{...page.chat[0],...change}]
+      writeFileSync(join(dir,'views/table.json'),JSON.stringify({...page,chat}))
+      assert.throws(validate,e=>JSON.parse(e.stderr).field.includes('#/chat'))
+    }
+    writeFileSync(join(dir,'views/table.json'),JSON.stringify(page))
+    writeFileSync(join(dir,'component.json'),JSON.stringify({...manifest,minAidesVersion:'0.8.2'}))
+    assert.throws(validate,e=>JSON.parse(e.stderr).code==='version')
+  })

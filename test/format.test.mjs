@@ -132,3 +132,27 @@ live('Bounded input, cells, rows and preview',()=>{
   assert.equal(table.rows.length,200)
   assert.match(table.warning,/previewTruncated/)
 })
+
+live('Chat inspection applies selected columns before sampling, including empty and truncated cases', async()=>{
+  const {default:cases}=await import('./fixtures/contracts-chat.json',{with:{type:'json'}})
+  const source='id,score,hidden\n01,9,private\n'
+  for(const {input,output} of cases.filter(c=>c.expect==='accept')){
+    const response=run(source,input.params)
+    assert.deepEqual(response.result,output.result)
+    assert.equal(response.output.length,0)
+    assert.doesNotMatch(JSON.stringify(response.result),/hidden|private/)
+  }
+  const large='id,score,hidden\n'+'01,9,private\n'.repeat(101)
+  const {result,output}=run(large,{columns:'id'})
+  assert.equal(result.count,101)
+  assert.equal(result.rows.length,100)
+  assert(result.rows.every(cell=>cell.field==='id'&&cell.value==='01'))
+  assert.match(result.warning,/previewTruncated/)
+  assert.equal(output.length,0)
+  const clipped=run('id,hidden\n'+'x'.repeat(513)+',private',{columns:'id'}).result
+  assert.match(clipped.warning,/previewTruncated/)
+  assert.match(clipped.rows[0].value,/…$/)
+  const missing=run(source,{columns:'unknown'}).result
+  assert.equal(missing.valid,false)
+  assert.deepEqual(missing.rows,[])
+})

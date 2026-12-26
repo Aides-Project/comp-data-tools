@@ -4,6 +4,23 @@
   "accessibility": "@l10n:table.access",
   "emptyState": "@l10n:table.empty",
   "errorState": "@l10n:table.error",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "data",
+      "operation": "inspect",
+      "layout": "table",
+      "fields": [
+        "result.format",
+        "result.summary",
+        "result.warning",
+        "result.rows.row",
+        "result.rows.field",
+        "result.rows.type",
+        "result.rows.value"
+      ]
+    }
+  ],
   "state": {
     "name": "Copy.json",
     "handle": "",

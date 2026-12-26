@@ -30,6 +30,21 @@ original, preview a conversion and save a new copy. The original stays intact.
    types and warnings. An error line or column of zero means the location
    is unknown. Open **Warnings and limits** for help.
 
+### Inspect a file in Chat
+
+With a local model and a separate Chat grant, choose **Inspect and convert data**
+and ask “Inspect Scores.csv and show only the id and score columns.” The
+read-only table shows the detected format, counts, warnings and a sample
+from those columns. A count of zero means no rows matched a valid query.
+`previewTruncated` means the host shortened the sample. Chat can further
+limit the number of cells shown. A partial sample cannot establish the
+contents of the remaining rows.
+
+The file sample is temporary on the requesting device. It disappears on
+expiry or loss of access. Opening the card does not rerun the inspection,
+convert data or save a copy. Open Data Tools with a valid view grant to
+review a new conversion. Saving still requires separate approval.
+
 ## Examples
 
 Try this CSV table.
@@ -72,8 +87,8 @@ independently, grant read access to the new file and inspect it.
 
 ## Requirements
 
-Use Aides 0.8.0 or later with host capabilities `file` v1 and `format` v1
-and the `data` profile. Chat requires a local model. No separate account or
+Version 1.1.0 requires Aides 0.8.3 or later with `chatSummary` v1,
+`file` v1, `format` v1 and the `data` profile. Chat requires a local model. No separate account or
 network service is needed. If access is revoked, the source changes or the
 host is offline or incompatible, stop and resolve the issue before selecting
 the source again on the intended host.
@@ -123,17 +138,25 @@ the source again on the intended host.
 
 ## Development
 
-Use Node 24.12 or later and the CLI from the components revision pinned in the workflows.
+Use Node 24.12 or later and a reviewed components CLI that supports
+`chatSummary` v1. Until the workflow pin supports it, use a compatible local
+checkout for development by setting `AIDES_COMPONENT_CLI` to its absolute
+`cli/index.mts` path. Keep this version unpublished until the pin is updated.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+if [ -z "$AIDES_COMPONENT_CLI" ]; then
+  git clone https://github.com/Aides-Project/components.git .aides-tools
+  git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
+  export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+fi
 for check in inspect validate locales test
 do
   node "$AIDES_COMPONENT_CLI" "$check" component || exit 1
 done
-node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+for suite in test/fixtures/contracts*.json
+do
+  node "$AIDES_COMPONENT_CLI" test component "$suite" || exit 1
+done
 node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256

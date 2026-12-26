@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "data-tools",
   "name": "Data Tools",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.3",
   "description": "Inspect, filter and convert CSV, JSON, XML and YAML tables locally.",
   "license": "MIT",
   "keywords": [
