@@ -138,10 +138,7 @@ the source again on the intended host.
 
 ## Development
 
-Use Node 24.12 or later and a reviewed components CLI that supports
-`chatSummary` v1. Until the workflow pin supports it, use a compatible local
-checkout for development by setting `AIDES_COMPONENT_CLI` to its absolute
-`cli/index.mts` path. Keep this version unpublished until the pin is updated.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
 
 ~~~sh
 if [ -z "$AIDES_COMPONENT_CLI" ]; then
